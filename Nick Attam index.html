@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nick Attam — Townsville's Voice for Australia</title>
+<meta name="description" content="Nick Attam — Multicultural community leader, media editor, Movember champion and emerging voice for Townsville in the House of Representatives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #12243f;
+    --navy-light: #1a3460;
+    --gold: #c9922a;
+    --gold-bright: #e8a830;
+    --gold-light: #f5c96a;
+    --saffron: #e85d10;
+    --white: #f8f4ee;
+    --off-white: #ede8df;
+    --gray: #8a9ab5;
+    --text-light: #c5d0e0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,146,42,0.2);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--gold-bright);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); font-weight: 300; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-light);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-bright); }
+  .nav-cta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--navy);
+    background: var(--gold-bright);
+    padding: 0.6rem 1.5rem; border: none; cursor: pointer;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 26px; height: 2px; background: var(--gold-bright); display: block; transition: 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,146,42,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(232,93,16,0.06) 0%, transparent 50%),
+      linear-gradient(135deg, #0a1628 0%, #12243f 50%, #0d1e36 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 60px,
+      rgba(201,146,42,0.5) 60px, rgba(201,146,42,0.5) 61px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 60px,
+      rgba(201,146,42,0.5) 60px, rgba(201,146,42,0.5) 61px
+    );
+  }
+  .hero-left {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 8vw;
+  }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.2s both;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 40px; height: 2px; background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 700; line-height: 0.95;
+    color: var(--white);
+    animation: fadeUp 0.8s 0.35s both;
+  }
+  .hero-name .gold { color: var(--gold-bright); }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 400; letter-spacing: 0.08em;
+    color: var(--text-light); margin-top: 1.2rem;
+    animation: fadeUp 0.8s 0.5s both;
+  }
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+    font-style: italic; font-weight: 300;
+    color: var(--gold-light); margin-top: 2rem; line-height: 1.4;
+    animation: fadeUp 0.8s 0.65s both;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 3rem;
+    animation: fadeUp 0.8s 0.8s both;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 700; color: var(--gold-bright); line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--gray);
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; margin-top: 3rem;
+    animation: fadeUp 0.8s 0.95s both;
+  }
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--navy);
+    background: var(--gold-bright);
+    padding: 1rem 2.5rem; border: none; cursor: pointer;
+    text-decoration: none; transition: all 0.25s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold-bright);
+    background: transparent; padding: 1rem 2.5rem;
+    border: 1.5px solid rgba(201,146,42,0.5); cursor: pointer;
+    text-decoration: none; transition: all 0.25s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold-bright); background: rgba(201,146,42,0.08); }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    padding: 6rem 8vw 6rem 2rem;
+  }
+  .hero-portrait-frame {
+    position: relative;
+    width: min(420px, 90%);
+    animation: fadeIn 1s 0.5s both;
+  }
+  .hero-portrait-bg {
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 100%; height: 100%;
+    border: 2px solid rgba(201,146,42,0.3);
+    z-index: 0;
+  }
+  .hero-portrait-img {
+    width: 100%; aspect-ratio: 3/4;
+    object-fit: cover;
+    position: relative; z-index: 1;
+    filter: grayscale(20%) contrast(1.05);
+    background: var(--navy-mid);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .portrait-placeholder {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(160deg, var(--navy-mid) 0%, #1e3a5f 60%, var(--navy-light) 100%);
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end;
+    padding-bottom: 2rem;
+    overflow: hidden;
+  }
+  .portrait-placeholder::before {
+    content: '';
+    position: absolute; top: 10%; left: 50%; transform: translateX(-50%);
+    width: 160px; height: 160px; border-radius: 50%;
+    background: linear-gradient(160deg, #2a4a7f, #1a3460);
+    border: 3px solid rgba(201,146,42,0.4);
+  }
+  .portrait-placeholder::after {
+    content: '';
+    position: absolute; top: 42%;
+    left: 50%; transform: translateX(-50%);
+    width: 280px; height: 340px; border-radius: 50% 50% 0 0;
+    background: linear-gradient(180deg, #2a4a7f, #1a3460);
+    border-top: 3px solid rgba(201,146,42,0.4);
+    border-left: 3px solid rgba(201,146,42,0.4);
+    border-right: 3px solid rgba(201,146,42,0.4);
+  }
+  .portrait-name-tag {
+    position: relative; z-index: 2;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--gold-bright); text-transform: uppercase;
+  }
+  .hero-badge {
+    position: absolute; bottom: -15px; left: -15px; z-index: 3;
+    background: var(--saffron); padding: 0.8rem 1.2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--white); line-height: 1.3;
+    max-width: 160px;
+  }
+
+  /* ── DIVIDER ── */
+  .gold-divider {
+    height: 4px;
+    background: linear-gradient(90deg, var(--saffron), var(--gold-bright), var(--gold-light), var(--gold-bright), var(--saffron));
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+  .section-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .section-eyebrow::after { content: ''; flex: 1; height: 1px; background: rgba(201,146,42,0.3); max-width: 60px; }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--white);
+  }
+  .section-title .gold { color: var(--gold-bright); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--navy-mid); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 6rem; align-items: center;
+  }
+  .about-visual { position: relative; }
+  .about-img-wrap {
+    position: relative;
+    background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    aspect-ratio: 4/5; overflow: hidden;
+  }
+  .about-img-wrap::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,146,42,0.15), transparent);
+    z-index: 1;
+  }
+  .about-quote-card {
+    position: absolute; bottom: -2rem; right: -2rem;
+    background: var(--gold-bright);
+    padding: 1.5rem 1.8rem; max-width: 240px; z-index: 2;
+  }
+  .about-quote-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-style: italic; font-weight: 600;
+    color: var(--navy); line-height: 1.5;
+  }
+  .about-quote-card cite {
+    display: block; margin-top: 0.5rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--navy-light);
+    font-style: normal;
+  }
+  .about-content { display: flex; flex-direction: column; gap: 1.5rem; }
+  .about-content p {
+    font-size: 1rem; line-height: 1.8; color: var(--text-light); font-weight: 300;
+  }
+  .about-content p strong { color: var(--white); font-weight: 600; }
+  .about-roles {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 1rem;
+  }
+  .role-item {
+    border-left: 3px solid var(--gold);
+    padding: 0.8rem 1rem;
+    background: rgba(201,146,42,0.06);
+  }
+  .role-item strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--gold-bright);
+    margin-bottom: 0.2rem;
+  }
+  .role-item span {
+    font-size: 0.82rem; color: var(--text-light); line-height: 1.4;
+  }
+
+  /* ── CAUSES ── */
+  #causes { background: var(--navy); }
+  .causes-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; background: rgba(201,146,42,0.15);
+    margin-top: 4rem;
+  }
+  .cause-card {
+    background: var(--navy);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .cause-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold-bright); transform: scaleX(0);
+    transform-origin: left; transition: transform 0.3s;
+  }
+  .cause-card:hover { background: var(--navy-mid); }
+  .cause-card:hover::before { transform: scaleX(1); }
+  .cause-icon {
+    font-size: 2.2rem; margin-bottom: 1.2rem; display: block;
+  }
+  .cause-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .cause-card p {
+    font-size: 0.9rem; line-height: 1.7; color: var(--text-light); font-weight: 300;
+  }
+  .cause-stat {
+    margin-top: 1.5rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(201,146,42,0.2);
+  }
+  .cause-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold-bright);
+  }
+  .cause-stat-label {
+    font-size: 0.78rem; color: var(--gray); letter-spacing: 0.06em;
+  }
+
+  /* ── ACHIEVEMENTS TIMELINE ── */
+  #achievements {
+    background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy) 100%);
+  }
+  .timeline {
+    position: relative; margin-top: 4rem;
+    padding-left: 3rem;
+  }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 0; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, var(--gold-bright), var(--saffron), var(--gold));
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 3rem;
+    opacity: 0; transform: translateX(-20px);
+    animation: slideIn 0.6s forwards;
+  }
+  .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+  .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+  .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+  .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+  .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+  .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+  .timeline-dot {
+    position: absolute; left: -3.5rem; top: 0.3rem;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--gold-bright);
+    border: 3px solid var(--navy-mid);
+    box-shadow: 0 0 0 3px rgba(201,146,42,0.3);
+  }
+  .timeline-year {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 0.3rem;
+  }
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .timeline-desc {
+    font-size: 0.88rem; line-height: 1.6;
+    color: var(--text-light); font-weight: 300;
+  }
+  .timeline-tag {
+    display: inline-block; margin-top: 0.6rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--navy);
+    background: var(--gold); padding: 0.25rem 0.6rem;
+  }
+
+  /* ── VISION ── */
+  #vision { background: var(--navy-mid); }
+  .vision-intro {
+    max-width: 700px; margin-bottom: 4rem;
+  }
+  .vision-intro p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-style: italic; font-weight: 300;
+    line-height: 1.6; color: var(--text-light); margin-top: 1.5rem;
+  }
+  .vision-pillars {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 2px; background: rgba(201,146,42,0.12);
+  }
+  .pillar {
+    background: var(--navy);
+    padding: 2.5rem 2.8rem;
+    transition: background 0.3s;
+    position: relative;
+  }
+  .pillar:hover { background: rgba(26,52,96,0.8); }
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 700; line-height: 1;
+    color: rgba(201,146,42,0.12);
+    position: absolute; top: 1rem; right: 1.5rem;
+  }
+  .pillar h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--gold-bright);
+    margin-bottom: 1rem;
+  }
+  .pillar p {
+    font-size: 0.92rem; line-height: 1.7; color: var(--text-light); font-weight: 300;
+  }
+
+  /* ── QUOTE SECTION ── */
+  #quote-section {
+    background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy-mid) 100%);
+    padding: 5rem 0;
+    position: relative; overflow: hidden;
+  }
+  #quote-section::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20rem; font-weight: 700;
+    color: rgba(201,146,42,0.06);
+    position: absolute; top: -3rem; left: 2rem;
+    line-height: 1; pointer-events: none;
+  }
+  .quote-inner {
+    max-width: 860px; margin: 0 auto;
+    text-align: center; position: relative; z-index: 1;
+    padding: 0 4rem;
+  }
+  .big-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-style: italic; font-weight: 300;
+    line-height: 1.5; color: var(--white);
+  }
+  .big-quote em { color: var(--gold-bright); font-style: normal; font-weight: 600; }
+  .quote-attr {
+    margin-top: 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .quote-attr::before, .quote-attr::after {
+    content: ''; width: 40px; height: 1px; background: var(--gold);
+  }
+
+  /* ── MEDIA ── */
+  #media { background: var(--navy); }
+  .media-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .media-card {
+    border: 1px solid rgba(201,146,42,0.15);
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: pointer;
+  }
+  .media-card:hover {
+    border-color: rgba(201,146,42,0.5);
+    transform: translateY(-4px);
+  }
+  .media-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--saffron);
+    margin-bottom: 0.8rem;
+  }
+  .media-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 600; line-height: 1.4;
+    color: var(--white); margin-bottom: 0.8rem;
+  }
+  .media-card p {
+    font-size: 0.85rem; line-height: 1.6; color: var(--gray); font-weight: 300;
+  }
+  .media-source {
+    margin-top: 1.2rem; padding-top: 1rem;
+    border-top: 1px solid rgba(201,146,42,0.12);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--gold); letter-spacing: 0.05em;
+  }
+
+  /* ── SOCIAL PROOF ── */
+  #endorsements { background: var(--navy-mid); }
+  .logos-strip {
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: 3rem 5rem; margin-top: 3rem;
+    padding: 2rem 0;
+  }
+  .logo-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(197,208,224,0.4);
+    transition: color 0.3s; text-align: center;
+  }
+  .logo-item:hover { color: var(--gold-bright); }
+  .logo-item span { display: block; font-size: 1.5rem; margin-bottom: 0.3rem; }
+
+  /* ── GET INVOLVED ── */
+  #get-involved { background: var(--navy); }
+  .get-involved-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; background: rgba(201,146,42,0.15);
+    margin-top: 3rem;
+  }
+  .involve-card {
+    background: var(--navy); padding: 2.5rem 2rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: background 0.3s;
+  }
+  .involve-card:hover { background: var(--navy-mid); }
+  .involve-icon { font-size: 2rem; }
+  .involve-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--white);
+  }
+  .involve-card p {
+    font-size: 0.88rem; line-height: 1.6; color: var(--text-light); font-weight: 300;
+  }
+  .involve-link {
+    margin-top: auto;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold-bright);
+    text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+    transition: gap 0.2s;
+  }
+  .involve-link:hover { gap: 0.9rem; }
+  .involve-link::after { content: '→'; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: linear-gradient(135deg, #0a1628 0%, #0d1e36 100%);
+    border-top: 1px solid rgba(201,146,42,0.2);
+  }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; }
+  .contact-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; color: var(--white); line-height: 1.2; margin-bottom: 1.5rem;
+  }
+  .contact-info p {
+    font-size: 0.95rem; line-height: 1.7; color: var(--text-light);
+    font-weight: 300; margin-bottom: 2.5rem;
+  }
+  .social-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .social-link {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none; color: var(--text-light);
+    font-size: 0.9rem; transition: color 0.2s;
+  }
+  .social-link:hover { color: var(--gold-bright); }
+  .social-link .icon {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,146,42,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .social-link:hover .icon {
+    border-color: var(--gold-bright);
+    background: rgba(201,146,42,0.1);
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,146,42,0.2);
+    color: var(--white); padding: 0.9rem 1rem;
+    font-family: 'Barlow', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold-bright);
+    background: rgba(255,255,255,0.06);
+  }
+  .form-group textarea { height: 120px; resize: vertical; }
+  .form-group select option { background: var(--navy); color: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060e1c;
+    border-top: 1px solid rgba(201,146,42,0.15);
+    padding: 2.5rem 0;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--gold-bright);
+    letter-spacing: 0.04em;
+  }
+  .footer-logo span { color: rgba(197,208,224,0.5); font-weight: 300; }
+  .footer-copy {
+    font-size: 0.78rem; color: rgba(197,208,224,0.35);
+    letter-spacing: 0.05em;
+  }
+  .footer-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(197,208,224,0.35);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-bright); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 5rem 2rem 4rem 2rem; text-align: center; }
+    .hero-eyebrow { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-btns { justify-content: center; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .causes-grid { grid-template-columns: 1fr 1fr; }
+    .vision-pillars { grid-template-columns: 1fr; }
+    .media-grid { grid-template-columns: 1fr 1fr; }
+    .get-involved-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .container { padding: 0 2rem; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .causes-grid, .media-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    .about-roles { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Nick <span>Attam</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#causes">Causes</a></li>
+    <li><a href="#achievements">Journey</a></li>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#media">Media</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#get-involved" class="nav-cta">Get Involved</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Townsville, Queensland</div>
+    <h1 class="hero-name">
+      Nick<br>
+      <span class="gold">Attam</span>
+    </h1>
+    <p class="hero-title">Multicultural Leader &nbsp;·&nbsp; Community Advocate &nbsp;·&nbsp; Media Editor</p>
+    <p class="hero-tagline">"One Community.<br>Many Voices.<br>One Future."</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">$23K+</span>
+        <span class="stat-label">Movember Raised</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">Years of Service</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">61K</span>
+        <span class="stat-label">Public Votes Won</span>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#vision" class="btn-primary">Nick's Vision</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-portrait-frame">
+      <div class="hero-portrait-bg"></div>
+      <div class="portrait-placeholder">
+        <span class="portrait-name-tag">Nick Attam</span>
+      </div>
+      <div class="hero-badge">🏆 Queensland's Best Event 2025</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-img-wrap">
+          <div style="width:100%;height:100%;min-height:400px;background:linear-gradient(160deg,#1e3a5f,#0a1628);display:flex;align-items:center;justify-content:center;">
+            <div style="text-align:center;color:rgba(201,146,42,0.5);">
+              <div style="font-size:5rem;">👤</div>
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;margin-top:0.5rem;">Nick Attam</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-quote-card">
+          <p>"To be named the best event in all of Queensland is incredibly humbling."</p>
+          <cite>— Nick Attam, Queensland Day Awards 2025</cite>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <div>
+          <div class="section-eyebrow">About Nick</div>
+          <h2 class="section-title">A Voice Shaped by <span class="gold">Community</span></h2>
+        </div>
+        <p>Narayana "Nick" Attam is a dedicated multicultural leader, media editor, and community advocate based in Townsville, North Queensland. With roots in Telangana, India, Nick has built a life of purpose by bridging cultures and amplifying voices that often go unheard in Australia's public sphere.</p>
+        <p>As <strong>Secretary of India Fest Townsville</strong> since 2017, Nick helped grow the festival into Queensland's most prominent multicultural event — winning <strong>Queensland's Best Event 2025</strong>, chosen from over 61,000 public votes. As <strong>Queensland Correspondent and Editor of The Indian Sun</strong>, he reaches 30,000+ subscribers monthly, championing the stories of migrant and regional Australia.</p>
+        <p>Nick's work spans grassroots community engagement to statewide civic representation, including active participation in <strong>Queensland's Community Parliament</strong> and representation at official government multicultural receptions.</p>
+        <div class="about-roles">
+          <div class="role-item">
+            <strong>Editor</strong>
+            <span>Queensland Correspondent, The Indian Sun</span>
+          </div>
+          <div class="role-item">
+            <strong>Secretary</strong>
+            <span>India Fest Townsville Inc (since 2017)</span>
+          </div>
+          <div class="role-item">
+            <strong>Movember Champion</strong>
+            <span>10+ years, $23K+ raised for men's health</span>
+          </div>
+          <div class="role-item">
+            <strong>Civic Participant</strong>
+            <span>Queensland Community Parliament</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAUSES -->
+<section id="causes">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">What Nick Fights For</div>
+      <h2 class="section-title">Causes & <span class="gold">Advocacy</span></h2>
+    </div>
+    <div class="causes-grid">
+      <div class="cause-card reveal">
+        <span class="cause-icon">🧔</span>
+        <h3>Men's Health & Movember</h3>
+        <p>For over a decade, Nick has championed men's mental health, prostate cancer awareness, and suicide prevention as NickMoBro. His work has been featured by 7News Townsville and has raised vital funds for Beyond Blue's NewAccess program.</p>
+        <div class="cause-stat">
+          <div class="cause-stat-num">$23,000+</div>
+          <div class="cause-stat-label">Raised since 2016 · Movember Australia</div>
+        </div>
+      </div>
+      <div class="cause-card reveal">
+        <span class="cause-icon">🌏</span>
+        <h3>Multicultural Harmony</h3>
+        <p>As Secretary of India Fest Townsville, Nick has transformed a local cultural event into Queensland's best — a beacon for inclusion, regional multiculturalism, and celebrating the diversity that makes Australia great.</p>
+        <div class="cause-stat">
+          <div class="cause-stat-num">61,000+</div>
+          <div class="cause-stat-label">Votes · Queensland's Best Event 2025</div>
+        </div>
+      </div>
+      <div class="cause-card reveal">
+        <span class="cause-icon">📰</span>
+        <h3>Community Media & Voice</h3>
+        <p>Through The Indian Sun, Nick amplifies the stories of migrant and regional communities. He runs media training programs and produces content that gives diverse Australians a platform in the national conversation.</p>
+        <div class="cause-stat">
+          <div class="cause-stat-num">30,000+</div>
+          <div class="cause-stat-label">Monthly readers · The Indian Sun</div>
+        </div>
+      </div>
+      <div class="cause-card reveal">
+        <span class="cause-icon">🏛️</span>
+        <h3>Civic & Government Engagement</h3>
+        <p>Nick actively participates in Queensland's Community Parliament and has worked alongside Premier David Crisafulli and Townsville Mayor Jenny Hill, securing government grants and representing multicultural communities at official state events.</p>
+        <div class="cause-stat">
+          <div class="cause-stat-num">$25,000</div>
+          <div class="cause-stat-label">Council Grant Secured · India Fest</div>
+        </div>
+      </div>
+      <div class="cause-card reveal">
+        <span class="cause-icon">🤝</span>
+        <h3>Cultural Preservation</h3>
+        <p>From hosting Bathukamma and Guru Purnima celebrations to running Poorna Vidhya cultural education for youth, Nick is committed to ensuring migrant communities can honour their heritage while building their Australian future.</p>
+        <div class="cause-stat">
+          <div class="cause-stat-num">Since 2014</div>
+          <div class="cause-stat-label">Cultural Events · Townsville</div>
+        </div>
+      </div>
+      <div class="cause-card reveal">
+        <span class="cause-icon">🗳️</span>
+        <h3>Regional Representation</h3>
+        <p>Nick believes North Queensland's multicultural communities deserve a seat at the federal table. His vision: bring Townsville's diversity, strength, and resilience to the House of Representatives in Canberra.</p>
+        <div class="cause-stat">
+          <div class="cause-stat-num">Future</div>
+          <div class="cause-stat-label">House of Representatives · Candidate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS TIMELINE -->
+<section id="achievements">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">The Journey</div>
+      <h2 class="section-title">A Decade of <span class="gold">Impact</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2014</div>
+        <div class="timeline-title">India Fest Townsville Founded</div>
+        <div class="timeline-desc">Nick joins from the ground up as India Fest Townsville is established — a cultural celebration that would grow into North Queensland's premier multicultural event.</div>
+        <span class="timeline-tag">Cultural Leadership</span>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2016</div>
+        <div class="timeline-title">Movember Champion — NickMoBro</div>
+        <div class="timeline-desc">Nick begins his Movember campaign, raising awareness for men's mental health and suicide prevention. Featured by 7News Townsville. Fundraising journey begins.</div>
+        <span class="timeline-tag">Men's Health</span>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2017</div>
+        <div class="timeline-title">Secretary, India Fest Townsville Inc</div>
+        <div class="timeline-desc">Nick takes on the Secretary role, bringing strategic growth, government engagement, and media attention that elevates India Fest to statewide prominence.</div>
+        <span class="timeline-tag">Community Governance</span>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2020–24</div>
+        <div class="timeline-title">Queensland Correspondent, The Indian Sun</div>
+        <div class="timeline-desc">Nick is appointed Editor and Queensland Correspondent of The Indian Sun — reaching 30,000+ monthly subscribers and running media training programs statewide.</div>
+        <span class="timeline-tag">Media & Journalism</span>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2025</div>
+        <div class="timeline-title">Queensland's Best Event — India Fest</div>
+        <div class="timeline-desc">India Fest Townsville wins Queensland's Best Event, announced by Premier David Crisafulli on Queensland Day. Chosen from 61,000+ votes across 15 categories — a historic first for regional multicultural events.</div>
+        <span class="timeline-tag">Historic Achievement</span>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2025</div>
+        <div class="timeline-title">Multicultural Month Reception & Community Parliament</div>
+        <div class="timeline-desc">Nick represents Simply Human at the official 2025 Multicultural Community Reception, while continuing active participation in Queensland's Community Parliament — building the civic foundation for federal representation.</div>
+        <span class="timeline-tag">Civic & Political</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE SECTION -->
+<section id="quote-section">
+  <div class="quote-inner">
+    <p class="big-quote">"Regional Australia is not just <em>Sydney and Melbourne</em>. Townsville's multicultural community has a story to tell — and I intend to tell it <em>in Canberra</em>."</p>
+    <div class="quote-attr">Nick Attam &nbsp;·&nbsp; Townsville, Queensland</div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="container">
+    <div class="vision-intro reveal">
+      <div class="section-eyebrow">For the House of Representatives</div>
+      <h2 class="section-title">A Vision for <span class="gold">Australia</span></h2>
+      <p>Nick Attam is building toward federal representation for Townsville's multicultural communities — grounded in a decade of proven community leadership, civic engagement, and a deep understanding of what regional, diverse Australia needs.</p>
+    </div>
+    <div class="vision-pillars reveal">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>Multicultural Representation</h3>
+        <p>Ensure regional multicultural voices are heard in Canberra. As Australia's diversity grows, so must the faces in Parliament. Townsville's Indian and South Asian communities — and all cultures calling North Queensland home — deserve a champion at the federal level.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>Men's Health & Mental Wellbeing</h3>
+        <p>Advocate for better rural and regional mental health funding. Nick's decade of Movember leadership has shown what community-driven health advocacy looks like. He will bring that commitment to Parliament — fighting for the services and funding rural Australians deserve.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>Regional North Queensland</h3>
+        <p>Fight for North Queensland's fair share of infrastructure, health services, and cultural investment. Townsville is one of Australia's most strategically vital cities — it needs a federal voice who understands its needs from lived experience, not Canberra bubble theory.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <h3>Community & Independent Media</h3>
+        <p>Protect and fund independent, community-focused journalism that serves migrant and regional Australians. As media consolidation threatens local voices, Nick will advocate for policy that keeps diverse stories alive in the national conversation.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">05</div>
+        <h3>Cultural Inclusion & Cohesion</h3>
+        <p>Champion policies that celebrate Australia's diversity while building genuine national unity. Real multiculturalism is not just tolerance — it is active celebration, equal opportunity, and cultural pride woven into the fabric of everyday Australian life.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">06</div>
+        <h3>Youth & Future Generations</h3>
+        <p>Invest in multicultural youth programs, cultural education, and leadership pathways. The children growing up in Townsville's diverse communities are Australia's future — they deserve role models who look like them in Parliament.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA -->
+<section id="media">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">News & Media</div>
+      <h2 class="section-title">Nick in the <span class="gold">Press</span></h2>
+    </div>
+    <div class="media-grid">
+      <div class="media-card reveal">
+        <div class="media-tag">🏆 Queensland Day Awards</div>
+        <h4>India Fest Townsville Crowned Queensland's Best Event</h4>
+        <p>Chosen from over 61,000 public votes across 15 categories, India Fest wins the state's top honour alongside icons like the Great Barrier Reef and Coolum Beach.</p>
+        <div class="media-source">The Indian Sun · June 2025</div>
+      </div>
+      <div class="media-card reveal">
+        <div class="media-tag">🧔 Movember</div>
+        <h4>Nick Attam Backs Movember with a Message Shaped by Lived Experience</h4>
+        <p>Returning for his 10th year as NickMoBro, Nick raises $23,000+ and shares personal stories of men he's seen suffer in silence — calling for open conversations and early action.</p>
+        <div class="media-source">The Indian Sun · November 2025</div>
+      </div>
+      <div class="media-card reveal">
+        <div class="media-tag">🌏 Multicultural</div>
+        <h4>Townsville Telugu Community Observes Grand Bathukamma Celebrations</h4>
+        <p>As event host, Nick shares childhood memories of Bathukamma and urges the community to pass traditions to the next generation, with Townsville Mayor Jenny Hill as chief guest.</p>
+        <div class="media-source">Telangana Today · October 2023</div>
+      </div>
+      <div class="media-card reveal">
+        <div class="media-tag">💰 Council Grant</div>
+        <h4>Council Awards $25,000 Grant to India Fest Townsville</h4>
+        <p>Nick secures Townsville City Council backing for another year, introducing a quiet-time session for aged care residents, a thrift shop, and new cultural programming elements.</p>
+        <div class="media-source">Townsville City Council · 2025</div>
+      </div>
+      <div class="media-card reveal">
+        <div class="media-tag">📺 7News</div>
+        <h4>Movember: 7News Townsville Features NickMoBro's Campaign</h4>
+        <p>Nick's "Half Mo Shave" fundraising event draws local media attention, raising awareness across Townsville's corporate and community sectors for men's health initiatives.</p>
+        <div class="media-source">7News Townsville</div>
+      </div>
+      <div class="media-card reveal">
+        <div class="media-tag">🙏 Cultural Events</div>
+        <h4>Guru Purnima Celebrations Illuminate Townsville's Hindu Community</h4>
+        <p>Nick covers and hosts North Queensland Hindu Community events, connecting spiritual traditions with broader conversations about health, education, and community wellbeing.</p>
+        <div class="media-source">The Indian Sun · July 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENDORSED BY -->
+<section id="endorsements" style="padding:4rem 0;">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-eyebrow" style="justify-content:center;">Engaged With</div>
+      <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);">Organisations & Government Bodies</h3>
+    </div>
+    <div class="logos-strip reveal">
+      <div class="logo-item"><span>🏛️</span>Queensland Parliament<br>Community Parliament</div>
+      <div class="logo-item"><span>🌅</span>India Fest<br>Townsville Inc</div>
+      <div class="logo-item"><span>☀️</span>The Indian Sun<br>National Magazine</div>
+      <div class="logo-item"><span>🏙️</span>Townsville City<br>Council</div>
+      <div class="logo-item"><span>🧔</span>Movember<br>Australia</div>
+      <div class="logo-item"><span>🤲</span>Simply Human<br>Organisation</div>
+      <div class="logo-item"><span>🕉️</span>North Queensland<br>Hindu Community</div>
+      <div class="logo-item"><span>ℹ️</span>Community Info Centre<br>Townsville</div>
+    </div>
+  </div>
+</section>
+
+<!-- GET INVOLVED -->
+<section id="get-involved">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">Join the Movement</div>
+      <h2 class="section-title">Get <span class="gold">Involved</span></h2>
+    </div>
+    <div class="get-involved-grid">
+      <div class="involve-card reveal">
+        <div class="involve-icon">🧔</div>
+        <h3>Support Movember</h3>
+        <p>Donate to Nick's Movember campaign and help fund men's mental health, prostate cancer research, and suicide prevention initiatives across Australia.</p>
+        <a href="https://movember.com/m/nickattam" target="_blank" class="involve-link">Donate Now</a>
+      </div>
+      <div class="involve-card reveal">
+        <div class="involve-icon">🌏</div>
+        <h3>Volunteer for India Fest</h3>
+        <p>Be part of Queensland's Best Event. Join the India Fest Townsville volunteer team and help bring culture, unity, and colour to North Queensland.</p>
+        <a href="#contact" class="involve-link">Volunteer</a>
+      </div>
+      <div class="involve-card reveal">
+        <div class="involve-icon">✉️</div>
+        <h3>Stay Updated</h3>
+        <p>Sign up to receive updates on Nick's community work, advocacy campaigns, India Fest announcements, and his journey toward federal representation.</p>
+        <a href="#contact" class="involve-link">Subscribe</a>
+      </div>
+      <div class="involve-card reveal">
+        <div class="involve-icon">🗳️</div>
+        <h3>Endorse Nick</h3>
+        <p>Add your voice to the growing community of Townsville residents who believe Nick Attam should represent them in the House of Representatives.</p>
+        <a href="#contact" class="involve-link">Endorse</a>
+      </div>
+      <div class="involve-card reveal">
+        <div class="involve-icon">📰</div>
+        <h3>Read The Indian Sun</h3>
+        <p>Explore Queensland's multicultural community news, stories, and events through The Indian Sun — a magazine that amplifies the voices of diverse Australia.</p>
+        <a href="https://www.theindiansun.com.au" target="_blank" class="involve-link">Read More</a>
+      </div>
+      <div class="involve-card reveal">
+        <div class="involve-icon">🤝</div>
+        <h3>Partner with Nick</h3>
+        <p>Are you a business, community organisation, or government body? Partner with Nick for community events, media coverage, or multicultural engagement campaigns.</p>
+        <a href="#contact" class="involve-link">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="section-eyebrow">Connect</div>
+        <h2>Let's Build <em style="color:var(--gold-bright);font-style:normal;">Townsville's</em><br>Future Together</h2>
+        <p>Whether you're a community member, journalist, government partner, or someone who wants to support Nick's journey — reach out. Every conversation matters.</p>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/narayana-nick-attam-b39134304/" target="_blank" class="social-link">
+            <div class="icon">in</div>
+            <span>LinkedIn — Narayana Nick Attam</span>
+          </a>
+          <a href="https://www.instagram.com/nickattam/" target="_blank" class="social-link">
+            <div class="icon">📷</div>
+            <span>Instagram — @nickattam</span>
+          </a>
+          <a href="https://www.theindiansun.com.au/user/nick.attam/" target="_blank" class="social-link">
+            <div class="icon">☀️</div>
+            <span>The Indian Sun — Editorial</span>
+          </a>
+          <a href="https://movember.com/m/nickattam" target="_blank" class="social-link">
+            <div class="icon">🧔</div>
+            <span>Movember — NickMoBro</span>
+          </a>
+          <a href="https://www.cictownsville.com.au/profile/nickattam/" target="_blank" class="social-link">
+            <div class="icon">ℹ️</div>
+            <span>Community Information Centre Townsville</span>
+          </a>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Last name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select>
+              <option value="">Select a subject</option>
+              <option>Media Enquiry</option>
+              <option>Community Partnership</option>
+              <option>Political Support / Endorsement</option>
+              <option>India Fest Volunteering</option>
+              <option>Movember Support</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="How can Nick help, or how can you support?"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="align-self:flex-start;">Send Message</button>
+          <div id="form-success" style="display:none;color:var(--gold-bright);font-size:0.9rem;margin-top:0.5rem;">
+            ✓ Thank you! Nick will be in touch soon.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Nick <span>Attam</span></div>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#causes">Causes</a></li>
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Nick Attam · Townsville, Queensland, Australia</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nav.style.padding = '0.8rem 4rem';
+      nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.4)';
+    } else {
+      nav.style.padding = '1.2rem 4rem';
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // Mobile nav
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    const cta = document.querySelector('.nav-cta');
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+      cta.style.display = 'none';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:rgba(10,22,40,0.98);padding:2rem;gap:1.5rem;border-bottom:1px solid rgba(201,146,42,0.2);';
+      cta.style.display = 'block';
+    }
+  }
+
+  // Form
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-success').style.display = 'block';
+    e.target.reset();
+    setTimeout(() => {
+      document.getElementById('form-success').style.display = 'none';
+    }, 4000);
+  }
+</script>
+</body>
+</html>
